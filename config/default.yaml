@@ -1,0 +1,47 @@
+# Speculative Decoding Configuration
+# ==================================
+
+# Target model settings
+target_model:
+  path: ""                    # Path to target GGUF model (required)
+  n_gpu_layers: -1            # Number of layers to offload to GPU (-1 = all)
+  n_ctx: 4096                 # Context window size
+  n_batch: 2048               # Batch size for prompt processing
+  n_threads: 4                # Number of CPU threads
+
+# Speculation strategy
+# Options: draft, ngram_simple, ngram_map_k, ngram_map_k4v, ngram_mod, ngram_cache
+strategy: draft
+
+# Draft model settings (required when strategy=draft)
+draft_model:
+  path: ""                    # Path to draft GGUF model
+  n_gpu_layers: -1            # GPU layers for draft model (-1 = all)
+  n_ctx: 0                    # Draft context size (0 = auto from target)
+
+# Speculation parameters
+speculation:
+  n_max: 16                   # Maximum tokens to draft per step
+  n_min: 0                    # Minimum draft tokens to attempt
+  p_min: 0.75                 # Minimum probability threshold for drafts
+  p_split: 0.1                # Split probability for speculation
+
+# N-gram parameters (for ngram_* strategies)
+ngram:
+  size_n: 12                  # N-gram lookup size (key length)
+  size_m: 48                  # M-gram draft size (value length)
+  min_hits: 1                 # Minimum n-gram occurrences before drafting
+
+# Sampling parameters
+sampling:
+  temperature: 0.8            # Sampling temperature (0 = greedy)
+  top_k: 40                   # Top-K sampling
+  top_p: 0.95                 # Top-P (nucleus) sampling
+  min_p: 0.05                 # Min-P sampling
+  seed: -1                    # Random seed (-1 = random)
+
+# Generation parameters
+generation:
+  prompt: "Once upon a time"  # Default prompt
+  n_predict: 256              # Number of tokens to generate (-1 = unlimited)
+  use_color: true             # Colorize speculated tokens in output

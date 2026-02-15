@@ -1,0 +1,41 @@
+# N-gram Simple Speculative Decoding Configuration
+# =================================================
+# No draft model required -- uses pattern matching from generation history.
+
+# Target model settings
+target_model:
+  path: ""                    # Path to target GGUF model (required)
+  n_gpu_layers: -1
+  n_ctx: 4096
+  n_batch: 2048
+  n_threads: 4
+
+# Strategy
+strategy: ngram_simple
+
+# Speculation parameters
+speculation:
+  n_max: 64                   # Higher draft count for n-gram (cheaper to generate)
+  n_min: 0
+  p_min: 0.75
+  p_split: 0.1
+
+# N-gram parameters
+ngram:
+  size_n: 12                  # Lookup window size
+  size_m: 48                  # Draft sequence length
+  min_hits: 1
+
+# Sampling parameters
+sampling:
+  temperature: 0.8
+  top_k: 40
+  top_p: 0.95
+  min_p: 0.05
+  seed: -1
+
+# Generation parameters
+generation:
+  prompt: "Once upon a time"
+  n_predict: 512
+  use_color: true
